@@ -1,17 +1,20 @@
 // ==UserScript==
 // @name         Hide Instagram Ads and Suggested Posts
-// @namespace    http://tampermonkey.net/
+// @namespace    https://github.com/Hawk-Song/scripts
 // @version      1.1
 // @description  Hides Instagram posts with "Ad", "Follow" or "Suggested for you"
+// @homepageURL  https://github.com/Hawk-Song/scripts
+// @supportURL   https://github.com/Hawk-Song/scripts/issues
 // @match        https://www.instagram.com/
 // @match        https://www.instagram.com/?*
 // @exclude      https://www.instagram.com/?variant=following*
 // @run-at       document-start
 // @grant        none
 // @license      GPL-3.0-or-later
-// @downloadURL https://update.greasyfork.org/scripts/595719/Hide%20Instagram%20Ads%20and%20Suggested%20Posts.user.js
-// @updateURL https://update.greasyfork.org/scripts/595719/Hide%20Instagram%20Ads%20and%20Suggested%20Posts.meta.js
+// @downloadURL  https://raw.githubusercontent.com/Hawk-Song/scripts/main/hide-instagram-ads-and-suggested-posts.user.js
+// @updateURL    https://raw.githubusercontent.com/Hawk-Song/scripts/main/hide-instagram-ads-and-suggested-posts.user.js
 // ==/UserScript==
+// Based on https://greasyfork.org/scripts/595719 (v1.1, GPL-3.0-or-later)
 
 (function() {
     'use strict';
