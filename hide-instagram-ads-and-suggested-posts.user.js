@@ -23,9 +23,9 @@
         const buttons = node.querySelectorAll('div[role="button"]');
         const spans = node.querySelectorAll('span');
 
-        for (const button of buttons) {
-            if (button.innerText === 'Follow') return true;
-        }
+        // for (const button of buttons) {
+        //     if (button.innerText === 'Follow') return true;
+        // }
 
         for (const span of spans) {
             if (span.innerText === 'Suggested for you') return true
