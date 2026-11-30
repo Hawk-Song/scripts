@@ -3,7 +3,7 @@
 // @name:zh-CN   X 广告净化
 // @name:en      X Ads Cleaner
 // @namespace    https://github.com/Hawk-Song/scripts
-// @version      1.0.2
+// @version      1.0.3
 // @description        Remove promoted posts, promoted accounts and promoted trends on X (x.com / twitter.com) at the data layer. Ads are stripped from the GraphQL response before React ever sees them, so nothing flickers, nothing leaves a gap, and the timeline never jumps.
 // @description:en     Remove promoted posts, promoted accounts and promoted trends on X (x.com / twitter.com) at the data layer. Ads are stripped from the GraphQL response before React ever sees them, so nothing flickers, nothing leaves a gap, and the timeline never jumps.
 // @description:zh-CN  在 X（x.com / twitter.com）上去掉推广推文、推广账号与推广趋势。广告在 GraphQL 响应交给 React 之前就被摘掉，从不进入 DOM，因此不闪屏、不留空白、不干扰滚动。
@@ -45,6 +45,7 @@
     ad: '[data-testid="placementTracking"]',
     safe: 'div[data-testid="UserCell"], div[data-testid="trend"]',
     timeline: 'div[data-testid="cellInnerDiv"]',
+    subscribe: ':is(a[href="/i/premium_sign_up"], a[href^="/i/premium_sign_up?"]):not(nav a):not(aside a):not([role="dialog"] a)',
   };
 
   const STYLE_ID = 'xad-style';
@@ -537,6 +538,7 @@
     `html:not([${ATTR_OFF}="1"]) :is(div[data-testid="UserCell"], div[data-testid="trend"]):has(${SEL.ad}){display:none!important}`,
     `html:not([${ATTR_OFF}="1"]) [${ATTR_HIDDEN}="1"]{display:none!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important}`,
     `html:not([${ATTR_OFF}="1"])[${ATTR_TL}="1"] div[data-testid="cellInnerDiv"]:has(${SEL.ad}){display:none!important}`,
+    `html:not([${ATTR_OFF}="1"]) ${SEL.subscribe}{display:none!important}`,
   ].join('\n');
 
   function $id(id) {
