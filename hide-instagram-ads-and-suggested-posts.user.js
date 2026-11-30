@@ -30,7 +30,7 @@
         
 
         for (const span of spans) {
-            if (span.innerText === 'Suggested for you') return true
+            if (span.innerText === 'Suggested for you' || span.innerText === 'Suggested Posts') return true
         }
 
         return false;
