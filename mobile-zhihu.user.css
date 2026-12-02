@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Mobile Zhihu
 @namespace    https://github.com/Hawk-Song/scripts
-@version      0.3.0
+@version      0.3.1
 @description  Mobile layout and cleanup styles for Zhihu
 @author       Hawk-Song
 @homepageURL  https://github.com/Hawk-Song/scripts
@@ -11,13 +11,6 @@
 ==/UserStyle== */
 
 @-moz-document domain("zhihu.com") {
-  :root {
-    --container-width: 100% !important;
-    --container-main-column-width: 100% !important;
-    --container-padding-x: 0px !important;
-    --container-main-column-padding-x: 0px !important;
-    --container-gap: 0px !important;
-  }
   .WriteArea.Card.css-1x8qqvf,
   button::-webkit-scrollbar,
   .Pc-feedAd-container,
@@ -56,8 +49,8 @@
     padding: 0 !important;
   }
   body {
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
     overflow: unset !important;
     overflow-x: hidden !important;
   }
@@ -83,7 +76,7 @@
   }
   .css-l2ygoj {
     width: auto !important;
-    max-width: 100% !important;
+    max-width: 100vw !important;
     min-width: 0 !important;
     padding-left: 16px !important;
     padding-right: 55px !important;
@@ -91,8 +84,7 @@
   .QuestionHeader {
     position: relative !important;
     min-width: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    max-width: 100vw !important;
     padding: 16px 0 !important;
     overflow: hidden !important;
     background: #fff !important;
@@ -100,13 +92,13 @@
   .QuestionHeader-content {
     display: flex !important;
     justify-content: flex-start !important;
-    width: 100% !important;
+    width: 100vw !important;
     height: 100% !important;
-    max-width: 100% !important;
+    max-width: 100vw !important;
   }
   .QuestionRichText--expandable.QuestionRichText--collapsed {
     max-height: 51px !important;
-    width: 90% !important;
+    width: 90vw !important;
     overflow: hidden !important;
     cursor: pointer !important;
     transition: color .14s ease-out !important;
@@ -117,21 +109,21 @@
     justify-content: space-between !important;
     align-items: flex-start !important;
     margin: 10px auto !important;
-    width: 100% !important;
+    width: 100vw !important;
     min-height: 100vh !important;
     padding: 0 !important;
   }
-  .Question-mainColumn { width: 100% !important; max-width: 100% !important; padding-bottom: 20px !important; }
+  .Question-mainColumn { max-width: 100vw !important; padding-bottom: 20px !important; }
   .AuthorInfo-content {
     flex: 1 1 !important;
     margin-left: 14px !important;
     overflow: hidden !important;
     width: 130px !important;
   }
-  .AnswerFormPortalContainer { width: 100% !important; }
+  .AnswerFormPortalContainer { width: 100vw !important; }
   .QuestionHeader-footer-inner {
     justify-content: space-between !important;
-    width: 100% !important;
+    width: 100vw !important;
     height: 100% !important;
     margin: 0 auto !important;
     padding-left: 0 !important;
@@ -139,12 +131,12 @@
   .QuestionHeader-footer-main {
     margin-top: 4px !important;
     min-width: 0 !important;
-    width: 100% !important;
+    width: 100vw !important;
     flex-wrap: wrap !important;
   }
   .QuestionButtonGroup + .QuestionHeaderActions { margin-left: 0 !important; margin-top: unset !important; }
   .QuestionHeader-main {
-    width: 100% !important;
+    width: 100vw !important;
     padding-left: 20px !important;
     padding-right: 20px !important;
     box-sizing: border-box !important;
@@ -158,7 +150,7 @@
     cursor: pointer !important;
     background: none !important;
     border-radius: 3px !important;
-    width: 100% !important;
+    width: 100vw !important;
     border: 0 !important;
     line-height: normal !important;
     order: 1 !important;
@@ -171,7 +163,7 @@
     overflow: auto !important;
     background-color: rgb(255, 255, 255) !important;
     height: 100% !important;
-    width: 100% !important;
+    width: 100vw !important;
     border-radius: 2px !important;
     order: 2 !important;
   }
@@ -184,8 +176,7 @@
   .Topstory-container {
     padding: 0 !important;
     margin: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 100vw !important;
   }
   .AppHeader {
     position: relative !important;
@@ -203,7 +194,7 @@
     outline: none !important;
     overflow-x: hidden !important;
   }
-  .Modal--large { width: 100% !important; }
+  .Modal--large { width: 100vw !important; }
   .ZVideo-sideColumn.ZVideo-sideColumnWeb {
     display: none !important;
     width: 0 !important;
@@ -234,12 +225,12 @@
     overflow: hidden !important;
     width: unset !important;
   }
-  .Post-content { width: 100% !important; min-width: 0 !important; }
+  .Post-content { width: 100vw !important; min-width: 0 !important; }
   .Post-Author .AuthorInfo {
     flex: unset !important;
     overflow: hidden !important;
     white-space: nowrap !important;
-    max-width: 100% !important;
+    max-width: 100vw !important;
   }
   .Post-Author {
     align-items: center !important;
@@ -265,13 +256,13 @@
   .SearchTabs-inner {
     justify-content: flex-start !important;
     margin: 0 auto !important;
-    width: 100% !important;
+    width: 100vw !important;
   }
   .RichContent.Highlight.is-collapsed > .ContentItem-actions { width: unset !important; padding: unset !important; }
   .SearchMain {
     flex-shrink: 0 !important;
-    margin-right: 0 !important;
-    width: 100% !important;
+    margin-right: 10px !important;
+    width: 92vw !important;
   }
   .RichContent-inner > .css-79elbk { line-height: 0.9 !important; overflow: hidden !important; }
   .css-124jo1g {
@@ -293,14 +284,14 @@
   .css-12sgcwu .Select-button { width: 240px !important; height: 38px !important; }
   .css-1ql7em1 > .css-4cffwv { display: none !important; }
   .css-1ykdma4 > .toolbarV3 { flex-wrap: wrap !important; }
-  .Modal.Modal--default.css-zelv4t { width: 90% !important; min-width: unset !important; }
+  .Modal.Modal--default.css-zelv4t { width: 90vw !important; min-width: unset !important; }
   .css-4cffwv > button { line-height: unset !important; }
   .css-15smrk1 { height: 100px !important; flex-wrap: wrap !important; }
-  .Modal.Modal--default.css-1l2ebdo { width: 90% !important; }
+  .Modal.Modal--default.css-1l2ebdo { width: 90vw !important; }
   .Modal-content > .css-1nxh4fj { width: unset !important; }
   .css-1nxh4fj > .css-3ibr72 { display: flex !important; flex-direction: column !important; }
   .css-3ibr72 > .css-w8k59v { margin-top: 4px !important; margin-left: unset !important; }
-  .Modal.Modal--default.ReferenceModal { width: 90% !important; }
+  .Modal.Modal--default.ReferenceModal { width: 90vw !important; }
   .Modal.Modal--default.ReferenceModal > .Modal-closeButton,
   .Modal.Modal--default.Editable-docModal > .Modal-closeButton {
     position: unset !important;
@@ -311,7 +302,7 @@
     flex-direction: column !important;
     width: unset !important;
   }
-  .ExploreSpecialCard-contentList { width: calc(100% - 20px) !important; margin: 20px 10px !important; }
+  .ExploreSpecialCard-contentList { width: 90vw !important; margin: 20px 10px !important; }
   .ExploreSpecialCard { width: unset !important; }
   .css-169m58j {
     display: inline-block !important;
@@ -339,7 +330,7 @@
     box-shadow: rgba(0, 0, 0, 0.1) 0 5px 20px !important;
     box-sizing: border-box !important;
     transition: max-height 0.8s ease 0 !important;
-    width: 95% !important;
+    width: 95vw !important;
     height: 80vh !important;
   }
   .SearchBar.css-10fy1q8 { width: 100px !important; }
@@ -362,17 +353,16 @@
     justify-content: space-between !important;
     margin: 10px auto !important;
     min-height: 100vh !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 400px !important;
   }
-  .Profile-mainColumn { width: 100% !important; max-width: 100% !important; }
+  .Profile-mainColumn { width: 400px !important; }
   .ContentItem-actions {
     display: flex !important;
     align-items: center !important;
     padding: 10px 20px !important;
     margin: 0 -20px -10px !important;
     color: #646464 !important;
-    max-width: calc(100% + 40px) !important;
+    max-width: 100vw !important;
     overflow: scroll !important;
     width: unset !important;
   }
@@ -385,7 +375,7 @@
   #AnswerFormPortalContainer, .css-6a8ffv, .css-arjme8 { width: unset !important; }
   .FollowButton { display: inline-block !important; }
   .Pc-word-new {
-    width: 100% !important;
+    width: 100vw !important;
     height: 0 !important;
     padding: 0 !important;
     border-top: unset !important;
@@ -397,7 +387,7 @@
   .SettingsNav > ol {
     display: flex !important;
     overflow-x: scroll !important;
-    width: 100% !important;
+    width: 100vw !important;
   }
   .SettingsNav > ol > li > .SettingsNav-link {
     display: flex !important;
@@ -408,8 +398,8 @@
     height: 60px !important;
   }
   .SettingsNav-linkTxt { flex: unset !important; margin: 8px !important; }
-  .css-64n6wy { width: 100% !important; }
-  .css-8gasvh { width: 100% !important; padding: 0 !important; }
+  .css-64n6wy { width: 100vw !important; }
+  .css-8gasvh { width: 100vw !important; padding: 0 !important; }
   .css-44m30e { padding: 0 4px !important; }
   .Menu.AutoComplete-menu.SearchBar-menu.SearchBar-hasValueMenu { width: 200px !important; }
   .css-16zsfw9 { min-width: unset !important; }
@@ -424,53 +414,5 @@
   .Topstory-recommend {overflow-x: clip !important;}
   button[data-zop-retract-question="true"] {
     padding-left: 20px;
-  }
-
-  /* iPhone Duo folded outer screen (portrait):
-     Safari gives a 382pt layout viewport while rendering normal-flow overflow
-     across the full 466pt display underneath its 84pt translucent right strip. */
-  @media (min-width: 381px) and (max-width: 383px) {
-    html,
-    body {
-      width: calc(100vw + 84px) !important;
-      min-width: calc(100vw + 84px) !important;
-      max-width: calc(100vw + 84px) !important;
-      overflow-x: visible !important;
-      touch-action: pan-y pinch-zoom !important;
-    }
-    #root {
-      width: 100% !important;
-      max-width: 100% !important;
-      overflow-x: clip !important;
-    }
-    .css-s8xum0,
-    div:has(> header.AppHeader) {
-      position: relative !important;
-      width: 100% !important;
-    }
-    .css-1g41cri,
-    div:has(> header.AppHeader) + div:empty {
-      display: none !important;
-    }
-    .AppHeader > div {
-      padding-right: 92px !important;
-      box-sizing: border-box !important;
-    }
-    .ContentItem-actions,
-    .QuestionHeaderActions,
-    .SettingsNav > ol,
-    .css-dbby2p {
-      touch-action: pan-x pan-y pinch-zoom !important;
-    }
-    .ContentItem-actions {
-      padding-right: 92px !important;
-    }
-    .Modal--large,
-    .Modal.Modal--default.css-zelv4t,
-    .Modal.Modal--default.css-1l2ebdo,
-    .Modal.Modal--default.ReferenceModal,
-    .css-1aq8hf9 {
-      max-width: 100vw !important;
-    }
   }
 }
