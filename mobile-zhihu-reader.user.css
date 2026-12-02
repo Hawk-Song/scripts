@@ -1,0 +1,841 @@
+/* ==UserStyle==
+@name         Mobile Zhihu Reader
+@namespace    https://github.com/Hawk-Song/scripts
+@version      0.1.0
+@description  Clean, fluid, dark-mode-safe mobile reading layout for desktop Zhihu
+@author       Hawk-Song
+@homepageURL  https://github.com/Hawk-Song/scripts
+@supportURL   https://github.com/Hawk-Song/scripts/issues
+@updateURL    https://raw.githubusercontent.com/Hawk-Song/scripts/main/mobile-zhihu-reader.user.css
+@preprocessor default
+==/UserStyle== */
+
+@-moz-document domain("zhihu.com") {
+  /* ------------------------------------------------------------------
+   * 1. Layout tokens & fluid base (no 100vw traps, no hardcoded colors)
+   * ------------------------------------------------------------------ */
+  :root {
+    --container-width: 100% !important;
+    --container-main-column-width: 100% !important;
+    --container-padding-x: 0px !important;
+    --container-main-column-padding-x: 0px !important;
+    --container-gap: 0px !important;
+    --app-font-size: 16px !important;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: unset !important;
+    overflow-x: clip !important;
+  }
+
+  #root,
+  .App-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 2. Hide desktop-only clutter, sidebars, ads, and redundant nav
+   * ------------------------------------------------------------------ */
+  .WriteArea,
+  .Pc-feedAd-container,
+  .TopstoryItem--advertCard,
+  .Pc-Business-Card-PcTopFeedBanner,
+  .Pc-word-new-card,
+  .GoodQuestionAction-commonBtn,
+  .ColumnPageHeader-Wrapper,
+  .ExploreSpecialCard-followButton,
+  .Question-sideColumn,
+  .Profile-sideColumn,
+  .ZVideo-sideColumn,
+  .Topstory-mainColumn + div,
+  .Topstory > *:nth-child(1),
+  .SearchBar-askContainer,
+  button.Button.SearchBar-askButton,
+  .AppHeader-userInfo > *:nth-child(3),
+  a[aria-label="知乎"],
+  a[href^="https://zhida.zhihu.com/"],
+  a[href^="https://www.zhihu.com/follow"],
+  a[href^="https://www.zhihu.com/column-square"],
+  a[href^="https://www.zhihu.com/ring-feeds"],
+  a[href^="https://www.zhihu.com/consult"],
+  a[href^="https://www.zhihu.com/education/learning"],
+  a[href^="https://www.zhihu.com/project/square"],
+  a[href^="https://www.zhihu.com/project-square"],
+  a[href^="https://www.zhihu.com/fiore/h5/vip-web"],
+  a[href^="https://www.zhihu.com/creator"],
+  button[data-tooltip="解释这篇内容"],
+  .SignFlowHomepage-footer,
+  .SignContainer-tip,
+  .HotItem-img,
+  .css-exogbb,
+  div:has(> div > div > a[href*="community_construction"]),
+  .css-1q32xh5,
+  .css-knqde,
+  .css-53paqb,
+  .css-1qyytj7,
+  .css-bkewaf,
+  .css-jr78vv,
+  .css-ypho2f,
+  .css-1vbrp2j,
+  .css-qfh8an,
+  .css-gipgsn,
+  .css-1ni4jcm,
+  .Post-Sub.Post-NormalSub,
+  .css-dza3t2 > .css-pcc2vs,
+  .css-1ql7em1 > .css-4cffwv {
+    display: none !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 3. Compact, non-intrusive top header (scrolls away while reading)
+   * ------------------------------------------------------------------ */
+  .css-s8xum0,
+  div:has(> header.AppHeader) {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    top: 0 !important;
+  }
+
+  .css-1g41cri,
+  div:has(> header.AppHeader) + div:empty {
+    display: none !important;
+  }
+
+  .AppHeader {
+    position: relative !important;
+    z-index: 100 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    background-clip: content-box !important;
+  }
+
+  .AppHeader > div,
+  .AppHeader-inner {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 50px !important;
+    padding: 0 12px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .AppHeader nav {
+    gap: 2px !important;
+  }
+
+  .AppHeader nav a,
+  .css-gh6oop,
+  .css-9f5cjv {
+    padding: 0 8px !important;
+    font-size: 15px !important;
+    white-space: nowrap !important;
+  }
+
+  .css-bsce4u {
+    bottom: -6px !important;
+    height: 3px !important;
+    border-radius: 2px !important;
+  }
+
+  .AppHeader .SearchBar,
+  .TopNavigationSearchBar.SearchBar {
+    height: 34px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .TopNavigationSearchBar.SearchBar .SearchBar-input {
+    max-width: 100% !important;
+    --inputPadding: 12px !important;
+  }
+
+  .TopNavigationSearchBar.SearchBar .SearchBar-searchButton {
+    height: 34px !important;
+    margin-left: 4px !important;
+    padding: 0 10px !important;
+  }
+
+  #Popover2-toggle,
+  .SearchBar-tool input {
+    width: 100% !important;
+    font-size: 14px !important;
+  }
+
+  .AppHeader-profileAvatar,
+  .AppHeader .css-d9tvwx {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .Tabs-item.AppHeader-Tab.Tabs-item--noMeta {
+    padding: 0 6px !important;
+  }
+
+  .Tabs.AppHeader-Tabs.css-g0ay3v {
+    margin: 0 6px 0 0 !important;
+  }
+
+  .Menu.AutoComplete-menu.SearchBar-menu.SearchBar-hasValueMenu {
+    width: min(260px, 85vw) !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 4. Main feed container & clean mobile card rhythm
+   * ------------------------------------------------------------------ */
+  .Topstory-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .Topstory-mainColumn {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+  }
+
+  .Topstory-mainColumnCard,
+  .Topstory-recommend {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow-x: clip !important;
+  }
+
+  .TopstoryItem,
+  .List-item {
+    padding: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .Topstory-container .Card {
+    border-radius: 0 !important;
+    margin-bottom: 6px !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 5. Hot List (/hot) — readable 3-line titles, 2-line excerpts, clean rank
+   * ------------------------------------------------------------------ */
+  .Topstory-hot,
+  .HotList,
+  .css-106dwgf {
+    width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .HotItem {
+    display: flex !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding: 14px 16px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    outline: none !important;
+    overflow-x: hidden !important;
+  }
+
+  .HotItem-index {
+    margin-right: 12px !important;
+    min-width: 24px !important;
+    flex-shrink: 0 !important;
+    text-align: center !important;
+    padding-top: 2px !important;
+  }
+
+  .HotItem-rank {
+    width: auto !important;
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+  }
+
+  .HotItem-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .HotItem-title {
+    font-size: 16.5px !important;
+    line-height: 1.45 !important;
+    max-height: none !important;
+    -webkit-line-clamp: 3 !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .HotItem-excerpt {
+    white-space: normal !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    min-height: 0 !important;
+    margin-top: 6px !important;
+    opacity: 0.78 !important;
+  }
+
+  .HotItem-metrics,
+  .HotItem-metrics--bottom {
+    position: static !important;
+    margin-top: 8px !important;
+    height: auto !important;
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+  }
+
+  .HotItem-metrics .HotItem-action {
+    margin-left: 16px !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 6. Reading typography & media responsiveness (CJK + Latin optimized)
+   * ------------------------------------------------------------------ */
+  .ContentItem-title,
+  .QuestionHeader-title,
+  .Post-Title {
+    font-size: 19px !important;
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .RichText,
+  .RichContent-inner,
+  .Post-RichText {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    letter-spacing: 0.01em !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+
+  .RichText p {
+    margin: 0.85em 0 !important;
+  }
+
+  .RichText h1,
+  .RichText h2,
+  .RichText h3 {
+    line-height: 1.4 !important;
+    margin: 1.1em 0 0.5em !important;
+  }
+
+  .RichText blockquote {
+    margin: 0.85em 0 !important;
+    padding: 2px 0 2px 12px !important;
+  }
+
+  .RichText img,
+  .RichText figure,
+  .RichText video {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 6px !important;
+  }
+
+  .RichText pre,
+  .RichText table,
+  .RichText .highlight {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
+  }
+
+  .AuthorInfo {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .AuthorInfo-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    margin-left: 10px !important;
+    overflow: hidden !important;
+  }
+
+  .RichContent-inner > .css-79elbk {
+    line-height: 1.2 !important;
+    overflow: hidden !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 7. Action bars & sticky bottom bar (clean scroll, theme-safe)
+   * ------------------------------------------------------------------ */
+  .ContentItem-actions {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    padding: 10px 16px !important;
+    margin: 8px -16px -12px !important;
+    max-width: calc(100% + 32px) !important;
+    width: auto !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  .ContentItem-actions::-webkit-scrollbar,
+  .QuestionHeaderActions::-webkit-scrollbar,
+  .SettingsNav > ol::-webkit-scrollbar,
+  button::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .ContentItem-actions > * {
+    flex-shrink: 0 !important;
+  }
+
+  .ContentItem-actions.is-fixed {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .Sticky.is-fixed {
+    left: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .RichContent.Highlight.is-collapsed > .ContentItem-actions {
+    width: auto !important;
+    padding: 8px 0 0 !important;
+    margin: 0 !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 8. Question pages (/question/*)
+   * ------------------------------------------------------------------ */
+  .QuestionHeader {
+    position: relative !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px 0 12px !important;
+    overflow: hidden !important;
+  }
+
+  .QuestionHeader-content {
+    display: flex !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .QuestionHeader-main {
+    width: 100% !important;
+    padding: 0 16px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+  }
+
+  .QuestionRichText--expandable.QuestionRichText--collapsed {
+    max-height: 54px !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+  }
+
+  .QuestionHeader-footer-inner {
+    justify-content: space-between !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .QuestionHeader-footer-main {
+    margin-top: 6px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .QuestionButtonGroup + .QuestionHeaderActions {
+    margin-left: 0 !important;
+    margin-top: 4px !important;
+  }
+
+  .QuestionHeaderActions {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    max-width: 100% !important;
+  }
+
+  .QuestionHeaderActions > * {
+    flex-shrink: 0 !important;
+  }
+
+  .Question-main {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    margin: 6px auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100vh !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .Question-mainColumn {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-bottom: 24px !important;
+  }
+
+  .AnswerFormPortalContainer,
+  #AnswerFormPortalContainer {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  button[data-zop-retract-question="true"] {
+    padding-left: 16px !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 9. Column articles (zhuanlan.zhihu.com)
+   * ------------------------------------------------------------------ */
+  .Post-NormalMain > div,
+  .Post-NormalSub > div,
+  .Post-Header,
+  .Post-RichTextContainer,
+  .Post-topicsAndReviewer {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .Post-Header {
+    padding-top: 14px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .Post-content {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .Post-Author {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .Post-Author .AuthorInfo {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 10. Search, Profile, Explore, Video, Settings & Modals
+   * ------------------------------------------------------------------ */
+  .Search-container {
+    align-items: flex-start !important;
+    display: flex !important;
+    margin: 8px auto !important;
+    min-height: 100vh !important;
+    padding: 0 12px !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .SearchTabs-inner {
+    justify-content: flex-start !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .SearchMain {
+    flex-shrink: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ProfileHeader {
+    margin: 8px auto !important;
+    padding: 0 16px !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .ProfileHeader-contentFooter {
+    padding-top: 8px !important;
+    position: relative !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .ProfileHeader-buttons {
+    position: static !important;
+    margin-left: 0 !important;
+  }
+
+  .Profile-main {
+    align-items: flex-start !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    margin: 8px auto !important;
+    min-height: 100vh !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .Profile-mainColumn {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ProfileMain-header > ul[role="tablist"] {
+    display: flex !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+  }
+
+  .ProfileMain-header > ul[role="tablist"] > * {
+    display: inline-block !important;
+    flex-shrink: 0 !important;
+  }
+
+  .ExploreHomePage {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ExploreSpecialCard {
+    width: 100% !important;
+  }
+
+  .ExploreSpecialCard-contentList {
+    width: calc(100% - 20px) !important;
+    margin: 16px 10px !important;
+  }
+
+  .ZVideo-tagsContainer {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 12px 0 !important;
+  }
+
+  .SettingsNav > ol {
+    display: flex !important;
+    overflow-x: auto !important;
+    width: 100% !important;
+  }
+
+  .SettingsNav > ol > li > .SettingsNav-link {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 112px !important;
+    height: 56px !important;
+  }
+
+  .SettingsNav-linkTxt {
+    flex: unset !important;
+    margin: 6px !important;
+  }
+
+  .Modal--large {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .Modal.Modal--default.css-zelv4t,
+  .Modal.Modal--default.css-1l2ebdo,
+  .Modal.Modal--default.ReferenceModal {
+    width: 92% !important;
+    max-width: 92% !important;
+    min-width: 0 !important;
+  }
+
+  .Modal.Modal--default.ReferenceModal > .Modal-closeButton,
+  .Modal.Modal--default.Editable-docModal > .Modal-closeButton {
+    position: unset !important;
+  }
+
+  .css-1aq8hf9 {
+    margin: 0 auto !important;
+    min-width: 0 !important;
+    flex-direction: column !important;
+    max-height: calc(100vh - 48px) !important;
+    display: flex !important;
+    position: relative !important;
+    z-index: 1 !important;
+    box-sizing: border-box !important;
+    transition: max-height 0.3s ease 0s !important;
+    width: 95% !important;
+    height: 80vh !important;
+  }
+
+  .css-dbby2p {
+    box-sizing: border-box !important;
+    margin: 4px 0 0 !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    display: flex !important;
+    overflow-x: auto !important;
+  }
+
+  .css-l2ygoj {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 48px !important;
+  }
+
+  .css-12yl4eo {
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    overflow: auto !important;
+    height: 100% !important;
+    width: 100% !important;
+    order: 2 !important;
+  }
+
+  .css-1x9te0t {
+    display: inline-block !important;
+    width: 100% !important;
+    text-align: right !important;
+    order: 1 !important;
+    position: static !important;
+  }
+
+  .css-64n6wy,
+  .css-8gasvh {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .css-fvdsnr,
+  .css-16zsfw9,
+  .css-gn21zn {
+    min-width: 0 !important;
+  }
+
+  .css-124jo1g,
+  .css-8pep6o,
+  .css-6a8ffv,
+  .css-arjme8,
+  .css-tsimvq,
+  .css-gn21zn,
+  .css-1gl8cva,
+  .css-kjzwqj,
+  .signQr-leftContainer,
+  .Modal-content > .css-1nxh4fj {
+    width: unset !important;
+    max-width: 100% !important;
+  }
+
+  .css-1nxh4fj > .css-3ibr72,
+  .css-11oa45q {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .signQr-container {
+    flex-direction: column-reverse !important;
+  }
+
+  .Pc-word-new {
+    width: 100% !important;
+    height: 0 !important;
+    padding: 0 !important;
+    border-top: unset !important;
+  }
+
+  .FollowButton {
+    display: inline-block !important;
+  }
+
+  .CollectionsHeader-tabsLink {
+    font-size: 12px !important;
+  }
+
+  .SelfCollectionItem-actions .Button {
+    margin-left: unset !important;
+  }
+
+  /* ------------------------------------------------------------------
+   * 11. Wide screens (unfolded iPhone Duo landscape / iPad):
+   *     cap line length to an optimal 720px centered reading column
+   * ------------------------------------------------------------------ */
+  @media (min-width: 720px) {
+    .Topstory-container,
+    .Question-main,
+    .QuestionHeader-content,
+    .QuestionHeader-footer-inner,
+    .Post-NormalMain,
+    .Search-container,
+    .ProfileHeader,
+    .Profile-main {
+      max-width: 720px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .AppHeader > div,
+    .AppHeader-inner {
+      max-width: 720px !important;
+      margin: 0 auto !important;
+    }
+  }
+}
