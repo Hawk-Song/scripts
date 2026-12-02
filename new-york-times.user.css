@@ -1,0 +1,25 @@
+/* ==UserStyle==
+@name         New York Times
+@namespace    https://github.com/Hawk-Song/scripts
+@version      2026-07-26
+@description  Hide selected New York Times advertisement containers
+@author       Hawk-Song
+@homepageURL  https://github.com/Hawk-Song/scripts
+@supportURL   https://github.com/Hawk-Song/scripts/issues
+@updateURL    https://raw.githubusercontent.com/Hawk-Song/scripts/main/new-york-times.user.css
+@preprocessor default
+==/UserStyle== */
+
+@-moz-document domain("nytimes.com") {
+  .download,
+  .big_ad,
+  .top_banner_ad,
+  #google_center_div,
+  #google_image_div {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
