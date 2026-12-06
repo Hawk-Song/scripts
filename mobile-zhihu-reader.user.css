@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Mobile Zhihu Reader
 @namespace    https://github.com/Hawk-Song/scripts
-@version      0.1.0
+@version      0.1.1
 @description  Clean, fluid, dark-mode-safe mobile reading layout for desktop Zhihu
 @author       Hawk-Song
 @homepageURL  https://github.com/Hawk-Song/scripts
@@ -62,17 +62,17 @@
   .SearchBar-askContainer,
   button.Button.SearchBar-askButton,
   .AppHeader-userInfo > *:nth-child(3),
-  a[aria-label="知乎"],
-  a[href^="https://zhida.zhihu.com/"],
-  a[href^="https://www.zhihu.com/follow"],
-  a[href^="https://www.zhihu.com/column-square"],
-  a[href^="https://www.zhihu.com/ring-feeds"],
-  a[href^="https://www.zhihu.com/consult"],
-  a[href^="https://www.zhihu.com/education/learning"],
-  a[href^="https://www.zhihu.com/project/square"],
-  a[href^="https://www.zhihu.com/project-square"],
-  a[href^="https://www.zhihu.com/fiore/h5/vip-web"],
-  a[href^="https://www.zhihu.com/creator"],
+  .AppHeader a[aria-label="知乎"],
+  .AppHeader a[href^="https://zhida.zhihu.com/"],
+  .AppHeader a[href^="https://www.zhihu.com/follow"],
+  .AppHeader a[href^="https://www.zhihu.com/column-square"],
+  .AppHeader a[href^="https://www.zhihu.com/ring-feeds"],
+  .AppHeader a[href^="https://www.zhihu.com/consult"],
+  .AppHeader a[href^="https://www.zhihu.com/education/learning"],
+  .AppHeader a[href^="https://www.zhihu.com/project/square"],
+  .AppHeader a[href^="https://www.zhihu.com/project-square"],
+  .AppHeader a[href^="https://www.zhihu.com/fiore/h5/vip-web"],
+  .AppHeader a[href^="https://www.zhihu.com/creator"],
   button[data-tooltip="解释这篇内容"],
   .SignFlowHomepage-footer,
   .SignContainer-tip,
