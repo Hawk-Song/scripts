@@ -1,0 +1,58 @@
+! Title: Mobile Zhihu Cosmetic Filters
+! Description: Cosmetic element-hiding filters for desktop Zhihu on mobile (top-nav links scoped to .AppHeader so inline Zhida keywords are preserved).
+! Version: 1.0.0
+! Homepage: https://github.com/Hawk-Song/scripts
+! Expires: 1 day
+
+! Ads, banners, WriteArea, and login prompts
+zhihu.com##.WriteArea.Card.css-1x8qqvf
+zhihu.com##.Pc-feedAd-container
+zhihu.com##.TopstoryItem--advertCard
+zhihu.com##.Pc-Business-Card-PcTopFeedBanner
+zhihu.com##.Pc-word-new-card
+zhihu.com##.SignFlowHomepage-footer
+zhihu.com##.SignContainer-tip
+zhihu.com##button[data-tooltip="解释这篇内容"]
+
+! Sidebars and page clutter
+zhihu.com##.Topstory-mainColumn + div
+zhihu.com##.Topstory > *:nth-child(1)
+zhihu.com##.css-bkewaf
+zhihu.com##.Question-sideColumn
+zhihu.com##.Profile-sideColumn.css-1qyytj7
+zhihu.com##.css-1qyytj7
+zhihu.com##.ZVideo-sideColumn.ZVideo-sideColumnWeb
+zhihu.com##.ColumnPageHeader-Wrapper
+zhihu.com##.GoodQuestionAction-commonBtn
+zhihu.com##.ExploreSpecialCard-followButton
+zhihu.com##.HotItem-img
+zhihu.com##.Post-Sub.Post-NormalSub
+
+! Top navigation bar clutter (scoped to .AppHeader to avoid hiding inline answer links)
+zhihu.com##.SearchBar-askContainer
+zhihu.com##button.Button.SearchBar-askButton
+zhihu.com##.AppHeader-userInfo > *:nth-child(3)
+zhihu.com##.AppHeader a[aria-label="知乎"]
+zhihu.com##.AppHeader a[href^="https://zhida.zhihu.com/"]
+zhihu.com##.AppHeader a[href^="https://www.zhihu.com/follow"]
+zhihu.com##.AppHeader a[href^="https://www.zhihu.com/column-square"]
+zhihu.com##.AppHeader a[href^="https://www.zhihu.com/ring-feeds"]
+zhihu.com##.AppHeader a[href^="https://www.zhihu.com/consult"]
+zhihu.com##.AppHeader a[href^="https://www.zhihu.com/education/learning"]
+zhihu.com##.AppHeader a[href^="https://www.zhihu.com/project/square"]
+zhihu.com##.AppHeader a[href^="https://www.zhihu.com/project-square"]
+zhihu.com##.AppHeader a[href^="https://www.zhihu.com/fiore/h5/vip-web"]
+zhihu.com##.AppHeader a[href^="https://www.zhihu.com/creator"]
+
+! Legacy Emotion class cleanup
+zhihu.com##.css-1q32xh5
+zhihu.com##.css-knqde
+zhihu.com##.css-53paqb
+zhihu.com##.css-jr78vv
+zhihu.com##.css-ypho2f
+zhihu.com##.css-1vbrp2j
+zhihu.com##.css-dza3t2 > .css-pcc2vs
+zhihu.com##.css-qfh8an
+zhihu.com##.css-gipgsn
+zhihu.com##.css-1ql7em1 > .css-4cffwv
+zhihu.com##.css-1ni4jcm
